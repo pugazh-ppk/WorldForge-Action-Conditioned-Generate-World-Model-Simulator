@@ -119,7 +119,8 @@ function build(w) {
   })
 
   // loose objects, clutter, decals
-  const P = (kind, x, z, size, mass, y = 0) => w.props.push({ kind, p: [x, G(x, z) + y, z], yaw: rnd() * 6, size, mass })
+  const P = (kind, x, z, size, mass, y = 0) => w.props.push({ kind, p: [x, G(x, z) + y, z], yaw: rnd() * 6, size, mass })  // Fuel barrels beside the road at the plant entrance
+  for (const z of [82, 84, 86]) P('barrel', 4.8, z, [0.58, 0.88, 0.58], 28)
   for (const [x, z] of [[14, 84], [14.8, 84.4], [14.2, 85.2], [-10, 62], [-9.2, 62.5], [48, 44], [49, 44.6], [48.4, 45.4], [-20, -30], [-21, -30.6]]) P('barrel', x, z, [0.58, 0.88, 0.58], 28)
   P('barrel', 14.5, 84.7, [0.58, 0.88, 0.58], 28, 0.92)
   for (const [x, z, y] of [[17, 80, 0], [17, 80, 0.85], [18.2, 80.3, 0], [52, 47, 0], [53.1, 47.2, 0], [52.5, 47, 0.85], [-30, 52, 0]]) P('crate', x, z, [0.8, 0.8, 0.8], 24, y)
