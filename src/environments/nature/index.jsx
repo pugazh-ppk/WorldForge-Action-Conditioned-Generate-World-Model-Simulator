@@ -128,7 +128,8 @@ function build(w) {
   // fallen trunks
   // Firewood logs beside the forest starting point
   for (const [x, z] of [[69, 71], [67.6, 71.4], [68.4, 69.6]]) w.props.push({ kind: 'log', p: [x, G(x, z), z], yaw: rnd() * 3, size: [0.95, 0.26, 0.26], mass: 12 })  // Stones around the firewood logs near the forest start
-  for (const [x, z] of [[70.2, 69.4], [66.4, 70], [66.8, 72.8]]) w.rocks.push({ x, z, y: G(x, z) - 0.05, s: 0.4 })
+  for (const [x, z] of [[70.2, 69.4], [66.4, 70], [66.8, 72.8]]) w.rocks.push({ x, z, y: G(x, z) - 0.05, s: 0.4 })  // Wooden crates beside the firewood logs
+  for (const [x, z] of [[70.4, 67.6], [71.4, 67.9]]) w.props.push({ kind: 'crate', p: [x, G(x, z), z], yaw: 0.4, size: [0.7, 0.6, 0.7], mass: 15 })
   for (let i = 0; i < 46; i++) { const x = (rnd() - 0.5) * 420, z = (rnd() - 0.5) * 420, a = rnd() * 6.3, l = 3 + rnd() * 6; if (G(x, z) < 2 || trailD(x, z) < 6 || Math.hypot(x - 62, z - 42) < 20) continue; const e = [x + Math.cos(a) * l, z + Math.sin(a) * l]; k.pipe('wood', [x, G(x, z) + 0.16, z], [e[0], G(...e) + 0.14, e[1]], 0.17 + rnd() * 0.14, { color: 0x6f5a44, c: true }) }
   for (let i = 0; i < 9; i++) w.props.push({ kind: 'log', p: [61 + (i % 5) * 0.03, G(61, 42) + ((i / 3) | 0) * 0.3, 40.4 + (i % 3) * 0.32], yaw: 0, size: [0.95, 0.26, 0.26], mass: 12 })
   for (const [x, z] of [[70.5, 41], [71.5, 41.4], [59, 48]]) w.props.push({ kind: 'crate', p: [x, G(x, z), z], yaw: rnd(), size: [0.7, 0.6, 0.7], mass: 15 })
