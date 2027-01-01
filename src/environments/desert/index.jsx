@@ -99,7 +99,9 @@ function build(w) {
   for (const [x, z, y] of [[39, 61, 0], [39.9, 61.2, 0], [39.4, 61.1, 0.85], [58, 66, 0]]) P('crate', x, z, [0.8, 0.8, 0.8], 22, y)
   switchBox(w, 41, 69, 0.2, on => (on ? 'Shut down the generator' : 'Start the generator'), on => (on ? 'Generator running: pump, beacon and lamps have power' : 'Generator off'))
 }
-const PUMP = [-8, 46, 0.7]
+const PUMP = [-8, 46, 0.7]  for (const [x, z] of [[24.2, 95], [24.9, 94.4], [20.8, 95.2]]) P('barrel', x, z, [0.58, 0.88, 0.58], 26)
+  // Safety cones in a half circle around the supply area
+  for (let i = 0; i < 7; i++) { const a = (i / 6) * Math.PI; P('cone', 22.6 + Math.cos(a) * 4.2, 95.4 + Math.sin(a) * 3, [0.42, 0.72, 0.42], 3) }
 
 function Dynamics({ world }) {
   const beam = useKitPart(world, k => { k.beam('paint', [0, 0, -4.2], [0, 0, 3.6], 0.36, 0.55, { color: C.yellow }); for (let i = -3; i <= 3; i++) { const a = i * 0.13; k.box('paint', 0, Math.sin(a) * 1.9 - 0.25, -4.1 - Math.cos(a) * 0.55, 0.5, 0.5, 0.55, { rx: -a, color: C.yellow }) } })
