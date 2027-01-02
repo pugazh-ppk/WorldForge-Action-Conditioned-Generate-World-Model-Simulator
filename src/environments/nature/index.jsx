@@ -131,6 +131,8 @@ function build(w) {
   for (const [x, z] of [[70.2, 69.4], [66.4, 70], [66.8, 72.8]]) w.rocks.push({ x, z, y: G(x, z) - 0.05, s: 0.4 })  // Wooden crates beside the firewood logs
   for (const [x, z] of [[70.4, 67.6], [71.4, 67.9]]) w.props.push({ kind: 'crate', p: [x, G(x, z), z], yaw: 0.4, size: [0.7, 0.6, 0.7], mass: 15 })  // Stacked firewood pile beside the wooden crates
   for (let i = 0; i < 6; i++) w.props.push({ kind: 'log', p: [72.8, G(72.8, 69) + ((i / 3) | 0) * 0.3, 69 + (i % 3) * 0.32], yaw: 0, size: [0.95, 0.26, 0.26], mass: 12 })
+  // Ring of stones for a fire pit beside the firewood
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2, x = 70.6 + Math.cos(a) * 0.9, z = 72 + Math.sin(a) * 0.9; w.props.push({ kind: 'stone', p: [x, G(x, z), z], yaw: a, size: [0.32, 0.26, 0.32], mass: 9 }) }
   for (let i = 0; i < 46; i++) { const x = (rnd() - 0.5) * 420, z = (rnd() - 0.5) * 420, a = rnd() * 6.3, l = 3 + rnd() * 6; if (G(x, z) < 2 || trailD(x, z) < 6 || Math.hypot(x - 62, z - 42) < 20) continue; const e = [x + Math.cos(a) * l, z + Math.sin(a) * l]; k.pipe('wood', [x, G(x, z) + 0.16, z], [e[0], G(...e) + 0.14, e[1]], 0.17 + rnd() * 0.14, { color: 0x6f5a44, c: true }) }
   for (let i = 0; i < 9; i++) w.props.push({ kind: 'log', p: [61 + (i % 5) * 0.03, G(61, 42) + ((i / 3) | 0) * 0.3, 40.4 + (i % 3) * 0.32], yaw: 0, size: [0.95, 0.26, 0.26], mass: 12 })
   for (const [x, z] of [[70.5, 41], [71.5, 41.4], [59, 48]]) w.props.push({ kind: 'crate', p: [x, G(x, z), z], yaw: rnd(), size: [0.7, 0.6, 0.7], mass: 15 })
